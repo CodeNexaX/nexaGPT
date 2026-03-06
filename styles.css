@@ -1,0 +1,284 @@
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ body {
+  /* Hne n'hotto el background akahaw */
+  background: linear-gradient(-45deg, #000000, #1f1a50, #353535, #18183e);
+  background-size: 400% 400%;
+  animation: moveGradient 15s ease infinite;
+  margin: 0;
+  height: 100vh;
+}
+
+@keyframes moveGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+        body { font-family: 'Inter', sans-serif;  display: flex; height: 100vh; }
+
+        
+       
+        /* Main Chat Area */
+        .main-content { flex: 1; display: flex; flex-direction: column; position: relative; }
+        #messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+        /* Message Styles */
+        .message-row { width: 100%; padding: 25px 15%; display: flex; gap: 20px; }
+        
+        
+        .avatar { width: 30px; height: 30px; border-radius: 2px; flex-shrink: 0; }
+        
+        .ai-avatar { background-image: url(https://raw.githubusercontent.com/ray4822/photo/refs/heads/main/Gemini_Generated_Image_lp1u26lp1u26lp1u__1_-removebg-preview.png); } 
+
+        .text { line-height: 1.6; font-size: 1rem; max-width: 800px; }
+
+        /* Input Area (Bottom) */
+        .input-container { padding: 20px 15% 40px 15%; background: linear-gradient(transparent, ); }
+        .input-box { position: relative; background: #2f2f2f; border: 1px solid #4d4d4d; border-radius: 12px; padding: 15px; display: flex; }
+        input { flex: 1; background: transparent; border: none; color: white; outline: none; font-size: 1rem; }
+        button { background: #6f4646; color: #4d4d4d; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:disabled { background: #4d4d4d; cursor: not-allowed; }
+
+        /* Scrollbar */
+        #messages::-webkit-scrollbar { width: 8px; }
+        #messages::-webkit-scrollbar-thumb { background: #4d4d4d; }
+        /* --- Media Queries lel Talifoun --- */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column; /* El sidebar wel chat ywalliou fou9 ba3dhhom */
+    }
+
+    .sidebar {
+        display: none; /* Khabbina el Sidebar fil talifoun bech maydhaya9ch */
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    /* Nazlou el messages chwaya bech mayjich ta7t el Slider header */
+    .message-row {
+        padding: 20px 5%; /* Na9asna fil padding bech el klem ye5ou ra7tou */
+        gap: 10px;
+    }
+
+    .input-container {
+        padding: 10px 5% 20px 5%; /* El blasa mta3 el kteba tewali asghar */
+    }
+
+    /* El Slider mta3 el Contact nrodouh ye5ou el 3ordh kemel */
+    .contact-links {
+        flex-direction: column; /* El links ywalliou ta7t ba3dhhom */
+        gap: 10px;
+        width: 80%;
+    }
+
+    .top-header {
+        left: 0; /* Header ywalli ye5ou el 3ordh kemel mta3 el talifoun */
+        background: #212121;
+    }
+}
+
+/* El container l-kbir */
+.input-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+ 
+}
+
+/* El box elli fih el input wel button */
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 500px;
+  background: #ffffff; /* Lawn el bar men dekel */
+  border-radius: 12px;
+  padding: 5px;
+  z-index: 1;
+}
+
+/* El effect RGB (pseudo-element) */
+.input-box::before {
+  content: "";
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  z-index: -1;
+  background: linear-gradient(45deg, #000000, #2c212a, #42283d, #331e34, #422546, #1a1f3b, #331d4b, #441f3c, #51114c);
+  background-size: 400%;
+  border-radius: 14px;
+  filter: blur(8px); /* El "Glow" effect */
+  animation: rgb-move 20s linear infinite;
+  opacity: 0.8;
+}
+
+/* Animation mta3 tahrîk el lwan */
+@keyframes rgb-move {
+  0% { background-position: 0 0; }
+  50% { background-position: 400% 0; }
+  100% { background-position: 0 0; }
+}
+
+/* Style l-input dekel el box */
+.input-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding: 10px 15px;
+  font-size: 16px;
+}
+
+/* Style el button */
+#sendBtn {
+  background: #333;
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#sendBtn:hover {
+  background: #ff00c8;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Logo 3al lisar w Button 3al limin */
+  align-items: center;           /* Yjiw f-nafes el ot-wol (Vertical alignment) */
+  padding: 15px 30px;            /* Espacement mel jnabat */
+  position: absolute;            /* Wala fixed ken t'hebha dima fou9 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+.logo img {
+  height: 70px; /* Takkem fi kobr el logo hne */
+  width: auto;
+  display: block;
+}
+
+.contact-btn {
+  background: #1a1a1a;
+  color: white;
+  border: 1px solid #333;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  background: white;
+  color: black;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Becht'aked ennou ma yetbadel chay fil telfoun */
+@media screen and (max-width: 768px) {
+  .navbar {
+    padding: 10px 15px; /* N-na9sou chwaya fil espace fil telfoun akahaw */
+  }
+  .logo img {
+    height: 45px; /* N-saghrou chwaya fil logo bech yjik s'hih */
+  }
+}
+
+
+#messages {
+  color: #ffffff; /* Lawn abyadh lél kteba l-kol */
+  font-family: sans-serif;
+  line-height: 1.5; /* Becha ma yabdouch el s-tour las9in f-ba3dhhom */
+}
+
+
+
+
+
+
+/* Zid espace l-fou9 bech el messages ma yet-ghatawch bél logo */
+.main-content {
+  padding-top: 100px; /* Hne tzid el valuer hasb el kobr mta3 el logo mte3ek */
+}
+
+/* Fil telfoun (Mobile) el logo ynajem ykoun asghar, n-riglouha hne */
+@media screen and (max-width: 768px) {
+  .main-content {
+    padding-top: 80px; /* Espace asghar chwaya fil telfoun */
+  }
+}
+
+/* T'aked ennou el Navbar dima fo9 kol chay ama mahich mghatya el ktiba */
+.navbar {
+  backdrop-filter: blur(10px);    /* Ya3tik effet Glassmorphism mezian */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.ai-avatar {
+  /* 1. Ahem 7aja: i3tiha kobr mouch 0 */
+  width: 45px;
+  height: 45px;
+
+  /* 2. Rodd-ha inline-block bech t-ben 7atta ken fergha */
+  display: inline-block;
+
+  /* 3. El Photo mte3ek */
+  background-image: url('https://raw.githubusercontent.com/ray4822/photo/refs/heads/main/Gemini_Generated_Image_lp1u26lp1u26lp1u__1_-removebg-preview.png');
+  
+  /* 4. Bechtji el photo mrigla f-wast el dwayra */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* 5. Design mizièn */
+  border-radius: 50%; /* Dwayra */
+  border: 2px solid #00ffd5; /* Optional: dwayra RGB sghira */
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+
+
+
+
+
+
+.user-avatar {
+  /* 1. Kif kif, lezem dimensions s'hiha */
+  width: 45px;
+  height: 45px;
+  display: inline-block;
+
+  /* 2. El photo mta3 el User elli b3atht-ha */
+  background-image: url('https://raw.githubusercontent.com/ray4822/photo/refs/heads/main/User_icon-cp.png');
+  
+  /* 3. El réglage mta3 el photo */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* 4. Style el dwayra */
+  border-radius: 50%;
+  border: 2px solid #ffffff; /* Border abyadh bech n-far9ouh 3al AI */
+  vertical-align: middle;
+  margin-left: 10px; /* Eb3ed 3al kteba mel jnab (ken el avatar 3al limin) */
+}
